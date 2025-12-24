@@ -1,0 +1,233 @@
+---
+title: Quickstart Guide
+description: Get up and running with Seafile in minutes by installing the server, setting up your first library, and syncing files using client apps.
+---
+
+## Prerequisites
+
+Before installing Seafile, ensure you have:
+
+<Callout kind="info">
+
+- A server with Ubuntu 20.04+ or Debian 11+ (4GB RAM minimum recommended)
+- Docker (if using containerized install)
+- Root or sudo access
+- Open ports: 80/443 (HTTP/HTTPS), 8082 (Seafile), 10001 (file server)
+
+</Callout>
+
+Verify your system meets these requirements to avoid setup issues.
+
+## Install Seafile Server
+
+Choose your preferred method below. Seafile supports direct Linux installation or Docker for easier deployment.
+
+<Tabs>
+
+<Tab title="Linux (Ubuntu/Debian)" icon="linux">
+
+<Steps>
+
+<Step title="Add Seafile Repository">
+
+```bash
+sudo apt update
+wget -qO- https://download.seafile.com/published/seafile-deb-repo.asc | sudo apt-key add -
+sudo apt-add-repository "deb [arch=amd64] https://download.seafile.com/deb/ubuntu/ $(lsb_release -cs) main"
+sudo apt update
+```
+
+</Step>
+
+<Step title="Install Packages">
+
+```bash
+sudo apt install seafile-server mariadb-server
+```
+
+This installs Seafile server and MariaDB for the database.
+
+</Step>
+
+<Step title="Run Setup Wizard">
+
+```bash
+sudo seahub-setup
+```
+
+Follow prompts to set admin email (`admin@example.com`) and password.
+
+</Step>
+
+<Step title="Start Services">
+
+```bash
+sudo service mysql start
+sudo service seafile-server start
+```
+
+Access at `http://your-server-ip:8000`.
+
+</Step>
+
+</Steps>
+
+</Tab>
+
+<Tab title="Docker" icon="docker">
+
+<Steps>
+
+<Step title="Pull Images">
+
+```bash
+docker pull seafileltd/seafile-mc:latest
+```
+
+</Step>
+
+<Step title="Run Container">
+
+````bash
+docker run -d --name seafile \
+  -p 80:80 \
+  -p 443:443 \
+  -e SEAFILE_ADMIN_EMAIL=admin@example.com \
+  -e SEAFILE_ADMIN_PASSWORD=asecretpassword \
+  -e SEAFILE_SERVER_LETSENCRYPT=false \
+  -e SEAFILE_SERVER_HOSTNAME=your-domain.com \
+  -v /opt/seafile-data:/shared \
+  seafileltd/seafile-mc:latest
+````
+
+Replace `your-domain.com` with your domain.
+
+</Step>
+
+<Step title="Access Dashboard">
+
+Open `http://your-domain.com`. Complete setup if prompted.
+
+</Step>
+
+</Steps>
+
+</Tab>
+
+</Tabs>
+
+## Create Your First Library
+
+After server startup, log in as admin.
+
+<Steps>
+
+<Step title="Log In">
+
+Navigate to `http://your-server-ip:8000` and sign in with admin credentials.
+
+</Step>
+
+<Step title="Create Library">
+
+1. Click **Files** > **+ New Library**
+2. Name: `My First Project`
+3. Encryption: Optional (enable for security)
+4. Click **Submit**
+
+</Step>
+
+<Step title="Upload a File">
+
+Drag `document.pdf` into the library or use **Upload**.
+
+</Step>
+
+</Steps>
+
+<Callout kind="tip">
+
+Libraries are Seafile's file folders. They support versioning and sharing.
+
+</Callout>
+
+## Configure Clients
+
+Download clients from [seafile.com/download](https://www.seafile.com/en/download/).
+
+<Tabs>
+
+<Tab title="Desktop (Linux/macOS/Windows)" icon="monitor">
+
+```bash
+# Example for Linux .deb
+wget https://download.seafile.com/seafile-client_9.0.4_jp0_amd64.deb
+sudo dpkg -i seafile-client_9.0.4_jp0_amd64.deb
+```
+
+Launch SeaDrive client, add server `https://your-domain.com`, log in, and select `My First Project` to sync.
+
+</Tab>
+
+<Tab title="Mobile (iOS/Android)" icon="smartphone">
+
+Install from App Store/Google Play. Connect to server, authenticate, and sync libraries.
+
+</Tab>
+
+</Tabs>
+
+## Perform Your First Sync
+
+1. Open client app
+2. Add server URL: `https://your-domain.com`
+3. Log in with admin account
+4. Select `My First Project`
+5. Choose sync location: `/home/user/Seafile/My First Project`
+6. Click **Start Sync**
+
+Verify files appear locally. Edit `document.pdf` locally—it updates on server and other clients instantly.
+
+<CodeGroup tabs="Linux,macOS">
+
+```bash
+# Check sync status (Linux CLI)
+seaf-cli status
+```
+
+```bash
+# macOS equivalent via SeaDrive menu
+# View in menu bar > Syncing libraries
+```
+
+</CodeGroup>
+
+## Next Steps
+
+<Columns cols={3}>
+
+<Card title="Libraries" icon="folder" href="/docs/libraries">
+
+Learn advanced library management, sharing, and permissions.
+
+</Card>
+
+<Card title="Authentication" icon="shield" href="/docs/authentication">
+
+Set up users, groups, and secure access.
+
+</Card>
+
+<Card title="Drive Client" icon="hard-drive" href="/docs/clients">
+
+Deep dive into SeaDrive features and mobile sync.
+
+</Card>
+
+</Columns>
+
+<Callout kind="success">
+
+Congratulations! You've set up Seafile. Explore the dashboard for more features like team collaboration.
+
+</Callout>

@@ -1,0 +1,138 @@
+---
+title: Introduction to Seafile
+description: Discover Seafile, an open-source enterprise file sync and share platform that enables secure file storage, synchronization, and collaboration with self-hosting options and cross-platform clients.
+---
+
+## Overview
+
+Seafile provides a reliable, open-source solution for file synchronization and sharing. You host your own server to maintain full control over your data, avoiding third-party cloud risks. Access files via intuitive web interface or dedicated clients for Windows, macOS, Linux, iOS, and Android. Sync libraries across devices effortlessly while collaborating securely with teams.
+
+Choose the free Community Edition for basic needs or the Professional Edition for advanced enterprise features like audit logs and Active Directory integration.
+
+## Key Features
+
+Seafile excels in secure file management with these core capabilities:
+
+<Columns cols={3}>
+  <Card title="File Sync" icon="refresh-cw" href="/docs/sync">
+    Synchronize files across unlimited devices in real-time. Block-level deduplication ensures efficient transfers, even for large files.
+  </Card>
+  <Card title="Secure Sharing" icon="share-2" href="/docs/sharing">
+    Generate links with passwords, expiration dates, and permission levels. Encrypt files end-to-end for sensitive data.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/docs/collaboration">
+    Create libraries for groups, enable real-time editing, and track version history. Comments and approvals streamline workflows.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Self-Hosted" icon="server" href="/docs/self-hosting">
+    Deploy on your infrastructure for data sovereignty and compliance.
+  </Card>
+  <Card title="Open Source" icon="github" href="https://github.com/haiwen/seafile" target="_blank">
+    Customize and audit the code freely.
+  </Card>
+</Columns>
+
+## Community vs Professional Edition
+
+<Tabs>
+  <Tab title="Community Edition" icon="github">
+    Ideal for individuals and small teams. Fully open-source under AGPLv3.
+
+    <Callout kind="tip">
+      Download from GitHub and deploy with Docker or packages for Ubuntu/CentOS.
+    </Callout>
+
+    Core features include unlimited libraries, client sync, and web access. No licensing fees.
+  </Tab>
+  <Tab title="Professional Edition" icon="shield">
+    Enterprise-grade with support and extras like:
+
+    - Office Online integration
+    - Two-factor authentication
+    - File encryption at rest
+    - Detailed audit logs
+
+    Contact sales for licensing.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get Seafile running in minutes:
+
+<Steps>
+  <Step title="Deploy Server" icon="server">
+    Use Docker for simplicity:
+
+````dockerfile
+docker run -d --name seafile \
+  -p 80:80 \
+  -v /opt/seafile-data:/shared \
+  seafileltd/seafile-mc:latest
+````
+
+    Access at `http://your-server-ip`.
+  </Step>
+  <Step title="Create Account" icon="user-plus">
+    Open the web interface, register as admin, and create your first library.
+  </Step>
+  <Step title="Install Client" icon="download">
+    Download from [seafile.com/clients](https://www.seafile.com/en/download/).
+
+    <CodeGroup tabs="Windows,macOS,Linux">
+```powershell
+# Windows: Run installer
+winget install SeafileClient
+```
+````bash
+# macOS: Drag to Applications
+# Or via Homebrew
+brew install --cask seafile-client
+````
+```bash
+# Linux (Ubuntu)
+wget -q https://download.seafile.com/seafile-client_8.0.6_amd64.deb
+sudo dpkg -i seafile-client_8.0.6_amd64.deb
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Sync Files" icon="refresh-cw">
+    Log in with server URL, select library, and start syncing.
+  </Step>
+</Steps>
+
+## Benefits of Self-Hosting
+
+<Callout kind="success">
+  Self-hosting gives you complete data ownership, zero vendor lock-in, and scalability to petabytes. Leverage open-source transparency to customize features and ensure security audits.
+</Callout>
+
+<Expandable title="Advanced Customization" default-open="false">
+  Extend Seafile with Seahub plugins for custom workflows or integrate via REST API at `https://your-seafile-server/seafhttp`.
+
+  Example API call for library list:
+
+````javascript
+fetch('https://your-seafile-server/api2/repos/', {
+  headers: { 'Authorization': 'Token YOUR_API_TOKEN' }
+})
+.then(res => res.json())
+.then(data => console.log(data));
+````
+</Expandable>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+    Detailed server and client setup.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    API keys and SSO options.
+  </Card>
+  <Card title="Self-Hosting" icon="server" href="/self-hosting">
+    Production deployment best practices.
+  </Card>
+</Columns>

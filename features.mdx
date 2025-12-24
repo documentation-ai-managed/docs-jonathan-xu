@@ -1,0 +1,129 @@
+---
+title: Core Features
+description: Explore Seafile's main capabilities for file management, team collaboration, and secure sharing across devices and users.
+---
+
+## Overview
+
+Seafile empowers you to sync, share, and collaborate on files securely across devices. You host your own server for full control, with client apps for Windows, macOS, Linux, iOS, and Android, plus a web interface. Access files from anywhere while maintaining encryption and permissions.
+
+<Columns cols={2}>
+  <Card title="Self-Hosted" icon="server" href="#file-synchronization">
+    Run Seafile on your infrastructure for data sovereignty.
+  </Card>
+  <Card title="Cross-Platform" icon="smartphone" href="#secure-sharing">
+    Clients for all major OS ensure seamless access.
+  </Card>
+  <Card title="Open Source" icon="github" href="https://github.com/haiwen/seafile" target="_blank">
+    Community edition is 100% free and extensible.
+  </Card>
+  <Card title="Enterprise Ready" icon="shield" href="#version-history">
+    Professional edition adds audit logs and support.
+  </Card>
+</Columns>
+
+## File Synchronization Across Devices
+
+Synchronize libraries between your desktop, mobile, and web clients effortlessly. Changes propagate in real-time, with block-level deduplication for efficiency.
+
+```mermaid
+graph TD
+    A[Desktop Client] --> B[Seafile Server]
+    C[Mobile App] --> B
+    D[Web Interface] --> B
+    B --> A
+    B --> C
+    B --> D
+```
+
+<Steps>
+  <Step title="Create Library" icon="folder">
+    Log in to your Seafile web interface at `https://your-seafile-server.com`.
+
+    Click **New Library**, name it `Project Docs`, and select encryption if needed.
+  </Step>
+  <Step title="Install Client" icon="download">
+    
+````bash
+# Windows/macOS: Download from seafile.com
+# Linux:
+sudo apt update
+sudo apt install seafile-client
+````
+
+  </Step>
+  <Step title="Sync Library" icon="sync">
+    Open the client, add server `https://your-seafile-server.com`, log in, and select `Project Docs` to sync.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-way sync for automatic updates across devices.
+</Callout>
+
+## Secure File Sharing with Links and Permissions
+
+Generate share links with granular controls: view-only, edit, expiration dates, and password protection. Encrypt links end-to-end for sensitive files.
+
+<Tabs>
+  <Tab title="Public Link" icon="link">
+    Right-click a library or file in the web UI, select **Share Link**.
+
+    Set permissions: `Read-Only` or `Read-Write`, add password, and set expiry (e.g., 7 days).
+  </Tab>
+  <Tab title="Group Share" icon="users">
+    Share with Seafile groups for team access.
+
+    In library settings, add group `Marketing Team` with `Can Edit` permission.
+  </Tab>
+  <Tab title="CLI Generate" icon="terminal">
+    
+````bash
+seaf-cli share -l your-library-id -p read-write https://your-seafile-server.com
+````
+
+  </Tab>
+</Tabs>
+
+## Real-time Collaboration on Documents
+
+Edit Office documents simultaneously with multiple users. Seafile integrates with OnlyOffice or Collabora for live co-editing, chat, and comments.
+
+<CodeGroup tabs="Windows,macOS,Linux">
+```bash
+# Open document in client
+seaf-client --open /path/to/shared.docx
+```
+```bash
+# macOS specific
+open -a "Seafile Drive" /Users/user/Seafile/Project\ Docs/doc.docx
+```
+```bash
+xdg-open /home/user/Seafile/Project\ Docs/doc.docx
+```
+</CodeGroup>
+
+Invite collaborators via email; they join the session instantly. Changes save automatically with conflict resolution.
+
+## Version History and Recovery
+
+Track every change with unlimited version history. Recover deleted files or revert to snapshots easily.
+
+<Expandable title="Advanced Recovery Options" default-open="false">
+
+  Browse history in the web UI: **Library** > **File History** > Select version > **Download** or **Revert**.
+
+  
+| Action          | Steps                          | Use Case                  |
+|-----------------|--------------------------------|---------------------------|
+| Revert File     | View history > Revert to v1.2 | Undo recent edits        |
+| Recover Deleted | Trash > Restore file          | Accidental deletion      |
+| Rollback Library| Admin > Revert library to date| Team-wide recovery       |
+
+</Expandable>
+
+<Callout kind="success">
+  Enterprise edition provides 90-day retention; community unlimited disk-based.
+</Callout>
+
+Master these features to streamline your workflows. Start by setting up a test library today.

@@ -1,0 +1,142 @@
+---
+title: Changelog
+description: Track the latest updates, bug fixes, and new features in Seafile's releases for both community and professional editions.
+---
+
+## Recent Updates
+
+Stay informed about Seafile's evolution. You receive open source community edition updates alongside professional edition enhancements. Review the highlights below, focusing on sync performance improvements, new client app features, and any breaking changes with migration guidance.
+
+<Callout kind="info">
+  Check the [download page](https://www.seafile.com/en/download/) for the latest installers and server packages. Upgrade community edition servers via standard package managers.
+</Callout>
+
+<Update label="2024-10-15" description="v11.0.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added real-time collaborative editing in web interface for `.docx` and `.pptx` files.
+- Introduced client app thumbnail generation for images and PDFs directly in file lists.
+
+## Improvements
+
+- Enhanced sync performance by `>30%` for large repositories over WAN connections using optimized delta compression.
+- Improved mobile app battery usage during background syncs.
+
+## Bug Fixes
+
+- Fixed intermittent sync failures on Windows client with long path names.
+- Resolved web DAV access issues in professional edition.
+
+</Update>
+
+<Update label="2024-09-20" description="v10.5.0" tags={["feature", "bugfix", "breaking"]}>
+## New Features
+
+- New client apps support auto-lock for sensitive libraries after inactivity.
+- Web interface now includes search-as-you-type for file names and contents.
+
+## Improvements
+
+- Boosted sync engine to handle `>50%` more concurrent file operations.
+
+## Bug Fixes
+
+- Patched security vulnerability in file sharing links (community and pro).
+- Fixed Linux client crash during initial repository sync.
+
+## Breaking Changes
+
+- Removed legacy `seahub_settings.py` config format. Migrate by copying custom settings to `conf/seahub_settings.conf`:
+
+````ini
+# Old format (removed)
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'seahub_db',
+    }
+}
+
+# New format
+'default': {
+    'ENGINE': 'django.db.backends.mysql',
+    'NAME': 'seahub_db',
+}
+````
+
+Follow the [upgrade guide](https://manual.seafile.com/deploy/upgrade/) for full migration steps.
+
+</Update>
+
+<Update label="2024-08-10" description="v10.4.0" tags={["improvement", "bugfix"]}>
+## New Features
+
+- Client apps now support offline editing with auto-merge for text files.
+
+## Improvements
+
+- Sync performance optimized for `>100ms` lower latency in enterprise deployments.
+
+## Bug Fixes
+
+- Corrected macOS client sync loop with symbolic links.
+- Fixed professional edition admin panel UI glitches.
+
+</Update>
+
+## Upgrade Process
+
+Follow these steps to update your Seafile server safely.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Back up your `seafile-data` directory and database:
+
+````bash
+# Example for community edition
+sudo cp -r /opt/seafile/seafile-data /backup/seafile-data-$(date +%Y%m%d)
+mysqldump -u root -p seafile_db > /backup/seafile_db.sql
+````
+  </Step>
+  <Step title="Download Release" icon="download">
+    Fetch the latest package from the official site.
+  </Step>
+  <Step title="Run Upgrade Script" icon="play">
+    Execute `./upgrade/upgrade_11.0.0.sh` and follow prompts.
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    Run `./seafile.sh restart` and `./seahub.sh restart`.
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  Test upgrades in staging first, especially with breaking changes like config migrations.
+</Callout>
+
+## Edition Comparison
+
+<Tabs>
+  <Tab title="Community" icon="github">
+    Free, self-hosted, unlimited users. Ideal for teams needing basic sync and share.
+  </Tab>
+  <Tab title="Professional" icon="shield">
+    Adds AD/LDAP integration, file encryption at rest, audit logs, and priority support.
+  </Tab>
+</Tabs>
+
+## Quick Links
+
+<Columns cols={2}>
+  <Card title="Client Downloads" icon="download" href="https://www.seafile.com/en/download/">
+    Get desktop, mobile, and web clients for seamless sync.
+  </Card>
+  <Card title="Upgrade Manual" icon="book-open" href="https://manual.seafile.com/deploy/upgrade/" target="_blank">
+    Detailed migration notes and scripts.
+  </Card>
+  <Card title="Community Forum" icon="users" href="https://forum.seafile.com/" target="_blank">
+    Discuss issues and share tips.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Integrate with your apps.
+  </Card>
+</Columns>

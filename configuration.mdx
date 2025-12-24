@@ -1,0 +1,140 @@
+---
+title: Server Configuration
+description: Learn how to customize Seafile's server settings for user management, storage, and advanced deployment options.
+---
+
+## Overview
+
+Configure Seafile server settings to tailor user management, storage options, security, and scalability to your needs. Edit primary configuration files like `seafile.conf` and `seahub_settings.py` located in your Seafile installation directory. Always back up these files before changes and restart services (`seafile-server` and `seahub`) after modifications.
+
+<Columns cols={3}>
+  <Card title="User Management" icon="users" href="#user-management">
+    Set up accounts, groups, and permissions.
+  </Card>
+  <Card title="Storage & Quotas" icon="database" href="#storage-quotas">
+    Configure backends and limits.
+  </Card>
+  <Card title="Security Features" icon="shield" href="#security-features">
+    Enable HTTPS and notifications.
+  </Card>
+</Columns>
+
+## User Management Configuration
+
+Manage users and groups through the admin web interface or configuration files. Use the Seahub admin panel at `https://your-seafile-server.com` to create accounts and assign roles.
+
+<ParamField path="ENABLE_USER_EMAIL_FILTER" param-type="boolean" default="false">
+  Filters email addresses for new user registrations.
+</ParamField>
+
+<ParamField path="ENABLE_USER_REGISTRATION" param-type="boolean" default="true">
+  Allows self-registration; set to `false` for admin-only invites.
+</ParamField>
+
+For groups, enable via `seahub_settings.py`:
+
+<CodeGroup tabs="Python">
+  ```python
+  # seahub_settings.py
+  ENABLE_GROUP_ADMIN = True
+  GROUP_ADMIN_EMAIL = 'admin@yourcompany.com'
+  GROUP_ADMIN_PASSWORD = 'your-password-here'
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Test configurations in a staging environment before production deployment.
+</Callout>
+
+## Storage Backends and Quotas
+
+Seafile supports local filesystem, S3-compatible storage, and Ceph. Configure in `seafile.conf`.
+
+<Tabs>
+  <Tab title="Local FS" icon="folder">
+    ```ini
+    [fileserver]
+    port = 8082
+
+    [blockfs]
+    block_cache_size_kb = 1000
+    ```
+  </Tab>
+  <Tab title="S3" icon="cloud">
+    ```ini
+    [storage]
+    handler = S3V2
+    bucket = seafile-s3-bucket
+    access_key = YOUR_ACCESS_KEY
+    secret_key = YOUR_SECRET_KEY
+    ```
+  </Tab>
+</Tabs>
+
+Set quotas per user or group:
+
+| Setting | Description | Example Value |
+|---------|-------------|---------------|
+| `MAX_FILE_SIZE` | Max upload size in MB | `1024` |
+| `USER_DEFAULT_QUOTA_MB` | Default user quota | `20480` |
+| `GROUP_QUOTA_MB` | Group quota override | `512000` |
+
+Update in `seahub_settings.py` and run `./seahub.sh restart`.
+
+## Enabling HTTPS and Email Notifications
+
+Secure your server with HTTPS and set up notifications.
+
+<Steps>
+  <Step title="Generate SSL Certificate" icon="lock">
+    Use Let's Encrypt or self-signed certs.
+
+    ```bash
+    sudo certbot certonly --standalone -d your-seafile-server.com
+    ```
+  </Step>
+  <Step title="Configure Nginx Proxy" icon="settings">
+    Edit `/etc/nginx/sites-available/seafile` with SSL paths.
+  </Step>
+  <Step title="Enable Email" icon="mail">
+    In `seahub_settings.py`:
+
+````python
+    EMAIL_USE_TLS = True
+    EMAIL_HOST = 'smtp.gmail.com'
+    EMAIL_HOST_USER = 'your-email@gmail.com'
+    EMAIL_HOST_PASSWORD = 'your-app-password-here'
+    DEFAULT_FROM_EMAIL = 'noreply@yourcompany.com'
+````
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  Use app-specific passwords for Gmail; regular passwords fail with 2FA.
+</Callout>
+
+## Scaling for Enterprise Use
+
+For high availability, deploy the Professional Edition with load balancers and clustered storage.
+
+<Expandable title="Advanced Clustering" default-open="false">
+  Configure multiple database replicas and Redis for session sharing.
+
+  ```ini
+  # seafile.conf - Database cluster
+  [database]
+  slave1_host = db-replica1.example.com
+  slave1_port = 3306
+  ```
+</Expandable>
+
+<Columns cols={2}>
+  <Card title="Load Balancing" icon="trending-up" href="https://manual.seafile.com/deploy/pro/" target="_blank">
+    Official clustering guide.
+  </Card>
+  <Card title="Professional Edition" icon="star" href="https://www.seafile.com/en/pro_edition/" target="_blank">
+    Contact sales for licensing.
+  </Card>
+</Columns>
+
+Restart services after all changes: `./seafile.sh restart` and `./seahub.sh restart`. Monitor logs in `/opt/seafile/logs/` for issues.

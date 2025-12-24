@@ -1,0 +1,31 @@
+---
+title: Seafile Client Not Syncing
+description: Fix sync failures in the desktop client.
+---
+
+## Symptoms
+
+- Files are not updating in the sync folder
+- Red X icon shown in Seafile client
+
+## Causes
+
+- Invalid login
+- Network connection issue
+
+## Solution
+
+<Steps>
+  <Step title="Check Login">
+    ````
+    Ensure your Seafile username and password are correct.
+    Log out and log back in via the client.
+    ````
+  </Step>
+  <Step title="Test Network">
+    ````bash
+    ping your-seafile-server.com
+    ````
+    If unreachable, check your internet connection or firewall settings.
+  </Step>
+</Steps>
